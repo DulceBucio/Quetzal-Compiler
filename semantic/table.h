@@ -2,7 +2,7 @@
 #define TABLE_H
 
 #include "grammar.h"
-#include "../lexer/lexer.h"
+#include "lexer.h"
 
 #define MAX_STATES 512
 

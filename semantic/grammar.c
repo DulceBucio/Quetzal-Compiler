@@ -1,6 +1,6 @@
 #include <stdbool.h>
 #include "grammar.h"
-#include "../lexer/token.h"
+#include "token.h"
 
 #define NON_TERMINAL_OFFSET 1000
 

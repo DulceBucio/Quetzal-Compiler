@@ -24,7 +24,7 @@ bool isDelimiter(char c) {
 }
 
 bool isSeparator(char c) {
-    return c == '(' || c == ')'   // ← produces a token
+    return c == '(' || c == ')'  
         || c == '{' || c == '}'
         || c == '[' || c == ']'
         || c == ',' || c == ';';
@@ -59,7 +59,7 @@ bool isInteger(const char *str) {
 
     int i = 0;
     if (str[0] == '-') {
-        if (str[1] == '\0') return false;  // lone minus is not an integer
+        if (str[1] == '\0') return false; 
         i = 1;
     }
 
@@ -83,7 +83,6 @@ static TokenType getKeywordType(const char *str) {
     if (strcmp(str, "and")    == 0) return TOKEN_KW_AND;
     if (strcmp(str, "or")     == 0) return TOKEN_KW_OR;
     if (strcmp(str, "not")    == 0) return TOKEN_KW_NOT;
-    // true/false are keywords in the language but boolean literals in the token stream
     if (strcmp(str, "true")   == 0) return TOKEN_LIT_BOOL;
     if (strcmp(str, "false")  == 0) return TOKEN_LIT_BOOL;
     return TOKEN_ERROR;
@@ -174,7 +173,7 @@ char *lexerSlice(const char* str, int start, int end) {
 
 void storeToken(Lexer *lexer, TokenType type, const char *value, int line, int col) {
     if (lexer->tokenCount >= MAX_TOKENS) {
-        fprintf(stderr, "error: token limit reached at line %d\n", line);
+        fprintf(stderr, "ERROR: token limit reached at line %d\n", line);
         return;
     }
     Token t;

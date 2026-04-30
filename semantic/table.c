@@ -133,7 +133,7 @@ static int splitCSV(char *line, char **cols, int maxCols) {
 ParserTable *tableLoad(const char *filepath) {
     FILE *lr1 = fopen(filepath, "r");
     if (!lr1) {
-        fprintf(stderr, "error: no se puede abrir el archivo\n");
+        fprintf(stderr, "ERROR: Could not open parsing table\n");
         return NULL;
     }
 

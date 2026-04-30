@@ -1,12 +1,12 @@
 #include "parser.h"
 #include "grammar.h"
 #include "table.h"
-#include "../lexer/token.h"
+#include "token.h"
 
 // operaciones para el stack
 static void stackPush(ParserStack *stack, int value) {
     if (stack -> top >= MAX_STACK - 1) {
-        fprintf(stderr, "error: parser stack overflow\n");
+        fprintf(stderr, "ERROR: parser stack overflow\n");
         return;
     }
 
@@ -15,7 +15,7 @@ static void stackPush(ParserStack *stack, int value) {
 
 static int stackPop(ParserStack *stack) {
     if (stack->top < 0) {
-        fprintf(stderr, "error: parser stack underflow\n");
+        fprintf(stderr, "ERROR: parser stack underflow\n");
         return -1;
     }
 
@@ -42,8 +42,8 @@ int parserRun(Parser *parser) {
     while (1) {
         Token token = parser->lexer->tokens[parser->pos];
         int lastState = stackTop(&parser->stack);
-
         Action action = parser->table->action[lastState][token.type];
+
         if (action.type == ACTION_SHIFT) {
             stackPush(&parser->stack, action.value);
             parser -> pos++;
@@ -58,7 +58,7 @@ int parserRun(Parser *parser) {
             int nextState = parser->table->goTo[topState][rule.lhs];
 
             if (nextState == -1) {
-                fprintf(stderr, "error: no");
+                fprintf(stderr, "ERROR: Invalid movement");
                 parser->hasError = 1;
                 return 0;
             }
@@ -67,7 +67,7 @@ int parserRun(Parser *parser) {
         } else if (action.type == ACTION_ACCEPT) {
             return 1;
         } else {
-            fprintf(stderr, "syntax error at line %d col %d: unexpected token '%s'\n", token.line, token.col, token.value);
+            fprintf(stderr, "ERROR: syntax error at line %d col %d: unexpected token '%s'\n", token.line, token.col, token.value);
             parser->hasError = 1;
             return 0;
         }

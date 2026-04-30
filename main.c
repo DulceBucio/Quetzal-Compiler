@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "./lexer/lexer.h"
-#include "./semantic/parser.h"
-#include "./semantic/table.h"
+#include "lexer.h"
+#include "parser.h"
+#include "table.h"
 
 int main(int argc, char *argv[]) {
     if (argc < 3) {
@@ -13,7 +13,7 @@ int main(int argc, char *argv[]) {
     // abrir archivo
     FILE *file = fopen(argv[1], "r");
     if (!file) {
-        fprintf(stderr, "error: no se pudo abrir el archivo: '%s'", argv[1]);
+        fprintf(stderr, "ERROR: Couldn not load .quetzal file '%s'", argv[1]);
         return 1;
     }
 
@@ -23,7 +23,7 @@ int main(int argc, char *argv[]) {
 
     char *buffer = (char *)malloc(size + 1);
     if (!buffer) {
-        fprintf(stderr, "error: sin memoria\n");
+        fprintf(stderr, "ERROR: Out of memory\n");
         fclose(file);
         return 1;
     }
@@ -35,6 +35,8 @@ int main(int argc, char *argv[]) {
     // lexer
     Lexer lexer = lexerInit(buffer);
     lexerTokenize(&lexer);
+    
+    printf("\n === EXTRACTING TOKENS === \n");
 
     for (int i = 0; i < lexer.tokenCount; i++) {
         Token *t = &lexer.tokens[i];
@@ -44,28 +46,20 @@ int main(int argc, char *argv[]) {
     // parser 
     ParserTable *table = tableLoad(argv[2]);
     if (!table) {
-        fprintf(stderr, "error: no se pudo cargar la tabla '%s'\n", argv[2]);
+        fprintf(stderr, "ERROR: Could not load parsing table '%s'\n", argv[2]);
         lexerFree(&lexer);
         free(buffer);
         return 1;
     }
-    Action a = table->action[0][TOKEN_IDENTIFIER];
 
     Parser parser = parserInit(&lexer, table);
 
-    printf("action[0][TOKEN_IDENTIFIER=%d]: kind=%d value=%d\n",
-        TOKEN_IDENTIFIER,
-        table->action[0][TOKEN_IDENTIFIER].type,
-        table->action[0][TOKEN_IDENTIFIER].value);
-    printf("action[0][TOKEN_KW_VAR=%d]: kind=%d value=%d\n",
-        TOKEN_KW_VAR,
-        table->action[0][TOKEN_KW_VAR].type,
-        table->action[0][TOKEN_KW_VAR].value);
+    printf("\n === RUNNING SEMANTIC ANALYSIS === \n");
     int result = parserRun(&parser);
     if (result) {
-        printf("Sintaxis valida\n");
+        printf("OK: Valid syntax\n");
     } else {
-        printf("Error: Sintaxis invalida\n");
+        printf("ERROR: Invalid syntax\n");
     }
 
     parserFree(&parser);

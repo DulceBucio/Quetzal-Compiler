@@ -2,7 +2,7 @@
 #define PARSER_H
 
 #include "table.h"
-#include "../lexer/lexer.h"
+#include "lexer.h"
 
 #define MAX_STACK 4096  
 
