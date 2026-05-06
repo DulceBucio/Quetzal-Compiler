@@ -104,7 +104,7 @@ static NonTerminal nonTerminalFromString(const char *str) {
     if (strcmp(str, "EXPR-PRIMARY")   == 0) return NON_EXPR_PRIMARY;
     if (strcmp(str, "ARRAY")          == 0) return NON_ARRAY;
     if (strcmp(str, "LIT")            == 0) return NON_LIT;
-    return -1;  // not a non-terminal
+    return -1;  
 }
 
 

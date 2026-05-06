@@ -205,6 +205,22 @@ void lexerTokenize(Lexer *lexer) {
     while (right <= len && left <= right) {
         // newline
         if (input[right] == '\n') {
+            if (left != right) {
+                char *sub = lexerSlice(input, left, right - 1);
+                int tokenCol = left - lineStart + 1;
+        
+                if (isKeyword(sub)) {
+                    storeToken(lexer, getKeywordType(sub), sub, line, tokenCol);
+                } else if (isInteger(sub)) {
+                    storeToken(lexer, TOKEN_LIT_INT, sub, line, tokenCol);
+                } else if (!isdigit((unsigned char)sub[0]) && !isDelimiter(sub[0])) {
+                    storeToken(lexer, TOKEN_IDENTIFIER, sub, line, tokenCol);
+                } else {
+                    storeToken(lexer, TOKEN_ERROR, sub, line, tokenCol);
+                }
+                free(sub);
+            }
+            
             line++;
             right++;
             left = right;

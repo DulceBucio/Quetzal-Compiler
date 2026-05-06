@@ -26,5 +26,4 @@ typedef struct {
 ParserTable *tableLoad(const char *filepath);
 void tableFree(ParserTable *table);
 
-ParserTable *tableLoad(const char *filepath);
 #endif

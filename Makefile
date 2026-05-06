@@ -1,13 +1,13 @@
 CC = gcc
 
-CFLAGS = -Wall -Wextra -std=c11 -Ilexer -Isemantic 
+CFLAGS = -Wall -Wextra -std=c11 -Ilexer -Iparser 
 
 TARGET = compiler
 OBJ_DIR = obj
 
-SRC_DIRS = . lexer semantic
+SRC_DIRS = . lexer parser
 
-SRCS = $(shell find lexer semantic -name '*.c') main.c
+SRCS = $(shell find lexer parser -name '*.c') main.c
 OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 
 all: $(TARGET)

@@ -46,6 +46,7 @@ int parserRun(Parser *parser) {
 
         if (action.type == ACTION_SHIFT) {
             stackPush(&parser->stack, action.value);
+
             parser -> pos++;
         } else if (action.type == ACTION_REDUCE) {
             Rule rule = grammar[action.value];
@@ -58,7 +59,7 @@ int parserRun(Parser *parser) {
             int nextState = parser->table->goTo[topState][rule.lhs];
 
             if (nextState == -1) {
-                fprintf(stderr, "ERROR: Invalid movement");
+                fprintf(stderr, "ERROR: syntax error at line %d col %d: unexpected token '%s'\n", token.line, token.col, token.value);
                 parser->hasError = 1;
                 return 0;
             }
